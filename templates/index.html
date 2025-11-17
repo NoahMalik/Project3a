@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Visualizer</title>
+</head>
+<body>
+
+<h1>Stock Data Visualization</h1>
+
+<form method="POST">
+    <label>Select Stock Symbol:</label>
+    <select name="symbol" required>
+        {% for s in symbols %}
+            <option value="{{ s }}">{{ s }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+    <button type="submit">Generate Chart</button>
+</form>
+
+{% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+
+{% if chart %}
+    <h2>Chart:</h2>
+    <img src="data:image/png;base64,{{ chart }}">
+{% endif %}
+
+</body>
+</html>
